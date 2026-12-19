@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hexomor | Open source AI security</title>
+  <meta name="description" content="Hexomor builds open source tools that make AI systems safer to use. The first project is Toolgrant, an access-control gateway for AI agents.">
+  <meta name="theme-color" content="#101112">
+  <link rel="icon" href="favicon.png">
+  <link rel="preload" href="fonts/barlow-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <!-- Lucide icons (ISC license, lucide.dev) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></symbol>
+    <symbol id="i-waypoints" viewBox="0 0 24 24"><path d="m10.586 5.414-5.172 5.172" /><path d="m18.586 13.414-5.172 5.172" /><path d="M6 12h12" /><circle cx="12" cy="20" r="2" /><circle cx="12" cy="4" r="2" /><circle cx="20" cy="12" r="2" /><circle cx="4" cy="12" r="2" /></symbol>
+    <symbol id="i-scan-search" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><circle cx="12" cy="12" r="3" /><path d="m16 16-1.9-1.9" /></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49" /><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /><path d="m2 2 20 20" /></symbol>
+    <symbol id="i-package-search" viewBox="0 0 24 24"><path d="M12 22V12" /><path d="M20.27 18.27 22 20" /><path d="M21 10.498V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l.98-.559" /><path d="M3.29 7 12 12l8.71-5" /><path d="m7.5 4.27 8.997 5.148" /><circle cx="18.5" cy="16.5" r="2.5" /></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="M12 5v14" /></symbol>
+    <symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z" /><path d="M21 16v2a4 4 0 0 1-4 4h-5" /></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><path d="M12 19h8" /><path d="m4 17 6-6-6-6" /></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8" /><rect width="16" height="12" x="4" y="8" rx="2" /><path d="M2 14h2" /><path d="M20 14h2" /><path d="M15 13v2" /><path d="M9 13v2" /></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5" /><path d="M15 8V2" /><path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z" /><path d="M9 8V2" /></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5v14a9 3 0 0 0 18 0V5" /><path d="M3 12a9 3 0 0 0 18 0" /></symbol>
+    <symbol id="i-braces" viewBox="0 0 24 24"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" /><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" /></symbol>
+    <symbol id="i-fingerprint" viewBox="0 0 24 24"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" /><path d="M14 13.12c0 2.38 0 6.38-1 8.88" /><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" /><path d="M2 12a10 10 0 0 1 18-6" /><path d="M2 16h.01" /><path d="M21.8 16c.2-2 .131-5.354 0-6" /><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" /><path d="M8.65 22c.21-.66.45-1.32.57-2" /><path d="M9 6.8a6 6 0 0 1 9 5.2v2" /></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol>
+    <symbol id="i-key-round" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /><circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></symbol>
+    <symbol id="i-user-check" viewBox="0 0 24 24"><path d="m16 11 2 2 4-4" /><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /></symbol>
+    <symbol id="i-scroll-text" viewBox="0 0 24 24"><path d="M15 12h-5" /><path d="M15 8h-5" /><path d="M19 17V5a2 2 0 0 0-2-2H4" /><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /></symbol>
+    <symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" /></symbol>
+    <symbol id="i-git-pull-request" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3" /><circle cx="6" cy="6" r="3" /><path d="M13 6h3a2 2 0 0 1 2 2v7" /><line x1="6" x2="6" y1="9" y2="21" /></symbol>
+    <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol>
+  </svg>
+
+  <header class="top">
+    <a class="logo" href="#intro" aria-label="Hexomor, back to top">
+      <img src="logo-wordmark.svg" width="440" height="96" alt="Hexomor">
+    </a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="ruler" aria-label="Sections">
+      <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+      <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+    </button>
+  </header>
+
+  <!-- Ruler on the right edge: shows which section you are in. On small screens the menu button slides it in. -->
+  <nav class="ruler" id="ruler" aria-label="Sections">
+    <a href="#intro"><span>Intro</span></a>
+    <a href="#projects"><span>Projects</span></a>
+    <a href="#gateway"><span>Toolgrant</span></a>
+    <a href="#layers"><span>Layers</span></a>
+    <a href="#contribute"><span>Contribute</span></a>
+    <i aria-hidden="true"></i>
+  </nav>
+
+  <main>
+    <section id="intro" class="hero">
+      <canvas id="globe" aria-hidden="true"></canvas>
+      <div class="hero-text">
+        <h1>Open source security for&nbsp;AI</h1>
+        <p>Hexomor builds open source tools that make AI systems safer to use. We start with AI agents, and with a project called Toolgrant.</p>
+        <div class="actions">
+          <a class="button" href="#projects">See what we are building <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+          <a class="button outline" href="https://github.com/Hexomor">GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="head">
+          <h2>One project at a time</h2>
+          <p>Hexomor is a home for AI security tools. The solid outline is what we are building now. Dashed outlines are problems we want to take on next.</p>
+        </div>
+
+        <div class="plan">
+          <article class="built">
+            <svg class="icon" aria-hidden="true"><use href="#i-waypoints"/></svg>
+            <div>
+              <h3>Toolgrant</h3>
+              <p>Our first project: a gateway that decides which tools an AI agent may use, and records every call.</p>
+              <a class="more" href="#gateway">How it works <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+            </div>
+          </article>
+          <article><svg class="icon" aria-hidden="true"><use href="#i-scan-search"/></svg><div><h3>Prompt injection</h3><p>Spot inputs that try to take over a model or an agent.</p></div></article>
+          <article><svg class="icon" aria-hidden="true"><use href="#i-eye-off"/></svg><div><h3>Data leaks</h3><p>Keep private data from leaving through AI tools.</p></div></article>
+          <article><svg class="icon" aria-hidden="true"><use href="#i-package-search"/></svg><div><h3>Untrusted tools</h3><p>Check the servers and plugins that agents rely on.</p></div></article>
+          <article><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><div><h3>Your idea</h3><p>Nothing here is final. Tell us what is missing.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gateway">
+      <div class="wrap">
+        <div class="head">
+          <h2>Toolgrant: one gate for every tool call</h2>
+          <p>Agents read email, query databases and run code. Toolgrant sits in between, so a single prompt injection doesn’t have to become a data leak.</p>
+        </div>
+
+        <div class="flow">
+          <div class="side">
+            <h3>Agents</h3>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-headset"/></svg>Support bot</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg>Coding agent</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-bot"/></svg>Your own agent</li>
+            </ul>
+          </div>
+
+          <svg class="wire wide" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 50H50V150H100M0 150H100M0 250H50V150"/>
+            <path class="pulse" d="M0 50H50V150H100"/><path class="pulse" d="M0 150H100"/><path class="pulse" d="M0 250H50V150H100"/>
+          </svg>
+          <svg class="wire tall" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M50 0V50H150V100M150 0V100M250 0V50H150"/>
+            <path class="pulse" d="M50 0V50H150V100"/><path class="pulse" d="M150 0V100"/><path class="pulse" d="M250 0V50H150V100"/>
+          </svg>
+
+          <div class="gate">
+            <img src="logo.svg" width="87" height="96" alt="">
+            <strong>Toolgrant</strong>
+            <span>Allows or denies. Logs every call.</span>
+          </div>
+
+          <svg class="wire wide" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 150H50V50H100M0 150H100M50 150V250H100"/>
+            <path class="pulse" d="M0 150H50V50H100"/><path class="pulse" d="M0 150H100"/><path class="pulse" d="M0 150H50V250H100"/>
+          </svg>
+          <svg class="wire tall" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M150 0V50H50V100M150 0V100M150 50H250V100"/>
+            <path class="pulse" d="M150 0V50H50V100"/><path class="pulse" d="M150 0V100"/><path class="pulse" d="M150 0V50H250V100"/>
+          </svg>
+
+          <div class="side">
+            <h3>Tools</h3>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-plug"/></svg>MCP servers</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg>Databases</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-braces"/></svg>External APIs</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="layers">
+      <div class="wrap">
+        <div class="head">
+          <h2>One tool call, five layers</h2>
+          <p>Toolgrant answers three questions: who is calling, what may they do, and what did they do? Dashed layers are planned.</p>
+        </div>
+
+        <div class="exploded">
+          <svg class="plates" viewBox="0 0 480 500" aria-hidden="true">
+            <path class="axis" d="M180 4V496"/>
+            <g class="plate" style="--i:4">
+              <path class="body" d="M20 446V455L180 495L340 455V446"/><path class="body" d="M180 406L340 446L180 486L20 446ZM180 486V495"/>
+              <g transform="matrix(1.6 .4 -1.6 .4 180 406)"><path class="etch" d="M28 16H86M28 33H70M28 50H86M28 67H62M28 84H78"/><path class="fill" d="M12 13h7v6h-7zM12 30h7v6h-7zM12 47h7v6h-7zM12 64h7v6h-7zM12 81h7v6h-7z"/></g>
+              <path class="leader" d="M340 450H480"/><circle class="tip" cx="340" cy="450" r="3"/>
+            </g>
+            <g class="plate planned" style="--i:3">
+              <path class="body" d="M20 346V355L180 395L340 355V346"/><path class="body" d="M180 306L340 346L180 386L20 346ZM180 386V395"/>
+              <g transform="matrix(1.6 .4 -1.6 .4 180 306)"><path class="etch" d="M10 50H40L62 20H90M40 50H90M40 50L62 80H90"/><path class="fill" d="M34 44h12v12H34z"/></g>
+              <path class="leader" d="M340 350H480"/><circle class="tip" cx="340" cy="350" r="3"/>
+            </g>
+            <g class="plate planned" style="--i:2">
+              <path class="body" d="M20 246V255L180 295L340 255V246"/><path class="body" d="M180 206L340 246L180 286L20 246ZM180 286V295"/>
+              <g transform="matrix(1.6 .4 -1.6 .4 180 206)"><path class="etch" d="M14 20H86M14 80H50"/><path class="fill" d="M14 34h30v12H14zM54 34h32v12H54zM14 56h50v12H14z"/></g>
+              <path class="leader" d="M340 250H480"/><circle class="tip" cx="340" cy="250" r="3"/>
+            </g>
+            <g class="plate" style="--i:1">
+              <path class="body" d="M20 146V155L180 195L340 155V146"/><path class="body" d="M180 106L340 146L180 186L20 146ZM180 186V195"/>
+              <g transform="matrix(1.6 .4 -1.6 .4 180 106)"><path class="etch" d="M20 14V86M40 14V86M60 14V86M80 14V86"/><path class="fill" d="M14 26h12v10H14zM34 60h12v10H34zM54 38h12v10H54zM74 70h12v10H74z"/></g>
+              <path class="leader" d="M340 150H480"/><circle class="tip" cx="340" cy="150" r="3"/>
+            </g>
+            <g class="plate" style="--i:0">
+              <path class="body" d="M20 46V55L180 95L340 55V46"/><path class="body" d="M180 6L340 46L180 86L20 46ZM180 86V95"/>
+              <g transform="matrix(1.6 .4 -1.6 .4 180 6)"><path class="etch" d="M12 12H88V88H12Z"/><circle class="etch" cx="50" cy="50" r="20"/><circle class="fill" cx="50" cy="50" r="7"/></g>
+              <path class="leader" d="M340 50H480"/><circle class="tip" cx="340" cy="50" r="3"/>
+            </g>
+          </svg>
+          <ol class="layers">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-fingerprint"/></svg><div><h3>Identity</h3><p>Which agent is calling, and which user it is acting for.</p></div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg><div><h3>Policy</h3><p>Your rules allow or deny each tool. Anything you don’t mention is denied.</p></div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-key-round"/></svg><div><h3>Scoped access <span>Planned</span></h3><p>Short-lived credentials, and only the data fields a task needs.</p></div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-user-check"/></svg><div><h3>Human approval <span>Planned</span></h3><p>Risky actions, such as a large refund, wait for a person to say yes.</p></div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-scroll-text"/></svg><div><h3>Audit log</h3><p>Each call is recorded with its agent, tool, arguments and decision.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="contribute">
+      <div class="wrap">
+        <div class="head">
+          <h2>Build it with us</h2>
+          <p>Hexomor is at the very beginning. Join now and you help decide what we build next.</p>
+        </div>
+
+        <ul class="ways">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-lightbulb"/></svg><h3>Share an idea</h3><p>Tell us about a problem you have or a feature you miss.</p></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-git-pull-request"/></svg><h3>Write code</h3><p>Small fixes are welcome. For a large change, open an issue first.</p></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg><h3>Improve the docs</h3><p>Try the setup and explain the part where you got stuck.</p></li>
+        </ul>
+
+        <!-- Drawing title block -->
+        <footer class="titleblock">
+          <img src="logo-wordmark.svg" width="440" height="96" alt="Hexomor">
+          <dl>
+            <div><dt>Status</dt><dd>In development</dd></div>
+            <div><dt>First project</dt><dd>Toolgrant</dd></div>
+            <div><dt>GitHub</dt><dd><a href="https://github.com/Hexomor">github.com/Hexomor</a></dd></div>
+            <div><dt>License</dt><dd>MIT</dd></div>
+          </dl>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="land.js" defer></script>
+  <script src="main.js" defer></script>
+</body>
+</html>
