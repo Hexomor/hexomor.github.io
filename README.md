@@ -8,6 +8,8 @@ Plain HTML, CSS and JavaScript with no build step and no dependencies. Open `ind
 - `style.css`: layout and colors
 - `main.js`: section changes, the small-screen menu and the dotted globe
 - `land.js`: the land mask used by the globe
+- `404.html`, `robots.txt`, `sitemap.xml`, `site.webmanifest`: error page and search engine files
+- `.htaccess`: settings for Apache hosting
 - `brand/`: logo files
 
 ## Credits

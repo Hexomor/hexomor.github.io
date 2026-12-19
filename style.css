@@ -113,8 +113,6 @@ section:not(.on) .pulse { animation-play-state: paused; }
 .plate .fill { fill: var(--line-strong); stroke: none; transition: fill .25s; }
 .plate .leader { stroke: var(--line); transition: stroke .25s; }
 .plate .tip { fill: var(--line-strong); stroke: none; }
-.plate.planned .body { stroke-dasharray: 5 4; }
-.layers h3 span { margin-left: 8px; font-weight: 400; color: var(--muted); }
 .plate.hot .body { fill: #2a2c2f; stroke: var(--text); }
 .plate.hot .etch, .plate.hot .leader { stroke: var(--text); }
 .plate.hot .fill, .plate.hot .tip { fill: var(--text); }

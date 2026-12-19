@@ -1,0 +1,24 @@
+# For Apache and LiteSpeed hosting. Other servers ignore this file.
+Options -Indexes
+ErrorDocument 404 /404.html
+AddType application/manifest+json .webmanifest
+AddType font/woff2 .woff2
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript image/svg+xml application/xml application/manifest+json
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/png "access plus 1 week"
+  ExpiresByType image/svg+xml "access plus 1 week"
+</IfModule>
+
+# Turn this on once the SSL certificate works. It sends every visitor to https://hexomor.com
+# <IfModule mod_rewrite.c>
+#   RewriteEngine On
+#   RewriteCond %{HTTPS} off [OR]
+#   RewriteCond %{HTTP_HOST} !^hexomor\.com$ [NC]
+#   RewriteRule ^ https://hexomor.com%{REQUEST_URI} [L,R=301]
+# </IfModule>

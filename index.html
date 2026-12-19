@@ -3,13 +3,96 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hexomor | Open source AI security</title>
-  <meta name="description" content="Hexomor builds open source tools that make AI systems safer to use. The first project is Toolgrant, an access-control gateway for AI agents.">
+  <title>Hexomor | Open Source Security for AI Agents</title>
+  <meta name="description" content="Hexomor builds open source security tools for AI agents. Meet Toolgrant, an MCP gateway that controls which tools an agent may use and logs every call.">
+  <link rel="canonical" href="https://hexomor.com/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hexomor">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://hexomor.com/">
+  <meta property="og:title" content="Hexomor | Open Source Security for AI Agents">
+  <meta property="og:description" content="Hexomor builds open source security tools for AI agents. Meet Toolgrant, an MCP gateway that controls which tools an agent may use and logs every call.">
+  <meta property="og:image" content="https://hexomor.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hexomor: open source security for AI, above a dotted globe">
+  <meta name="twitter:card" content="summary_large_image">
+
   <meta name="theme-color" content="#101112">
-  <link rel="icon" href="favicon.png">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="fonts/barlow-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add('js')</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://hexomor.com/#organization",
+        "name": "Hexomor",
+        "url": "https://hexomor.com/",
+        "description": "Open source security tools for AI.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://hexomor.com/icon-512.png",
+          "width": 512,
+          "height": 512
+        },
+        "sameAs": [
+          "https://github.com/Hexomor"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://hexomor.com/#website",
+        "name": "Hexomor",
+        "url": "https://hexomor.com/",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://hexomor.com/#organization"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://hexomor.com/#webpage",
+        "url": "https://hexomor.com/",
+        "name": "Hexomor | Open Source Security for AI Agents",
+        "description": "Hexomor builds open source security tools for AI agents. Meet Toolgrant, an MCP gateway that controls which tools an agent may use and logs every call.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@id": "https://hexomor.com/#website"
+        },
+        "about": {
+          "@id": "https://hexomor.com/#organization"
+        },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://hexomor.com/og-image.png",
+          "width": 1200,
+          "height": 630
+        }
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://hexomor.com/#toolgrant",
+        "name": "Toolgrant",
+        "url": "https://hexomor.com/#gateway",
+        "description": "An access-control gateway for AI agents and the MCP tools they use.",
+        "programmingLanguage": "TypeScript",
+        "license": "https://opensource.org/license/mit",
+        "author": {
+          "@id": "https://hexomor.com/#organization"
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <!-- Lucide icons (ISC license, lucide.dev) -->
@@ -60,10 +143,10 @@
   </nav>
 
   <main>
-    <section id="intro" class="hero">
+    <section id="intro" class="hero" aria-labelledby="intro-title">
       <canvas id="globe" aria-hidden="true"></canvas>
       <div class="hero-text">
-        <h1>Open source security for&nbsp;AI</h1>
+        <h1 id="intro-title">Open source security for&nbsp;AI</h1>
         <p>Hexomor builds open source tools that make AI systems safer to use. We start with AI agents, and with a project called Toolgrant.</p>
         <div class="actions">
           <a class="button" href="#projects">See what we are building <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
@@ -72,10 +155,10 @@
       </div>
     </section>
 
-    <section id="projects">
+    <section id="projects" aria-labelledby="projects-title">
       <div class="wrap">
         <div class="head">
-          <h2>One project at a time</h2>
+          <h2 id="projects-title">Open source AI security projects</h2>
           <p>Hexomor is a home for AI security tools. The solid outline is what we are building now. Dashed outlines are problems we want to take on next.</p>
         </div>
 
@@ -84,7 +167,7 @@
             <svg class="icon" aria-hidden="true"><use href="#i-waypoints"/></svg>
             <div>
               <h3>Toolgrant</h3>
-              <p>Our first project: a gateway that decides which tools an AI agent may use, and records every call.</p>
+              <p>Our first project: an MCP gateway that decides which tools an AI agent may use, and records every call.</p>
               <a class="more" href="#gateway">How it works <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
             </div>
           </article>
@@ -96,10 +179,10 @@
       </div>
     </section>
 
-    <section id="gateway">
+    <section id="gateway" aria-labelledby="gateway-title">
       <div class="wrap">
         <div class="head">
-          <h2>Toolgrant: one gate for every tool call</h2>
+          <h2 id="gateway-title">Toolgrant: one gate for every tool call</h2>
           <p>Agents read email, query databases and run code. Toolgrant sits in between, so a single prompt injection doesn’t have to become a data leak.</p>
         </div>
 
@@ -125,7 +208,7 @@
           <div class="gate">
             <img src="logo.svg" width="87" height="96" alt="">
             <strong>Toolgrant</strong>
-            <span>Allows or denies. Logs every call.</span>
+            <span>Allows, asks or denies. Logs every call.</span>
           </div>
 
           <svg class="wire wide" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
@@ -149,11 +232,11 @@
       </div>
     </section>
 
-    <section id="layers">
+    <section id="layers" aria-labelledby="layers-title">
       <div class="wrap">
         <div class="head">
-          <h2>One tool call, five layers</h2>
-          <p>Toolgrant answers three questions: who is calling, what may they do, and what did they do? Dashed layers are planned.</p>
+          <h2 id="layers-title">One tool call, five layers</h2>
+          <p>Toolgrant answers three questions: who is calling, what may they do, and what did they do?</p>
         </div>
 
         <div class="exploded">
@@ -164,12 +247,12 @@
               <g transform="matrix(1.6 .4 -1.6 .4 180 406)"><path class="etch" d="M28 16H86M28 33H70M28 50H86M28 67H62M28 84H78"/><path class="fill" d="M12 13h7v6h-7zM12 30h7v6h-7zM12 47h7v6h-7zM12 64h7v6h-7zM12 81h7v6h-7z"/></g>
               <path class="leader" d="M340 450H480"/><circle class="tip" cx="340" cy="450" r="3"/>
             </g>
-            <g class="plate planned" style="--i:3">
+            <g class="plate" style="--i:3">
               <path class="body" d="M20 346V355L180 395L340 355V346"/><path class="body" d="M180 306L340 346L180 386L20 346ZM180 386V395"/>
               <g transform="matrix(1.6 .4 -1.6 .4 180 306)"><path class="etch" d="M10 50H40L62 20H90M40 50H90M40 50L62 80H90"/><path class="fill" d="M34 44h12v12H34z"/></g>
               <path class="leader" d="M340 350H480"/><circle class="tip" cx="340" cy="350" r="3"/>
             </g>
-            <g class="plate planned" style="--i:2">
+            <g class="plate" style="--i:2">
               <path class="body" d="M20 246V255L180 295L340 255V246"/><path class="body" d="M180 206L340 246L180 286L20 246ZM180 286V295"/>
               <g transform="matrix(1.6 .4 -1.6 .4 180 206)"><path class="etch" d="M14 20H86M14 80H50"/><path class="fill" d="M14 34h30v12H14zM54 34h32v12H54zM14 56h50v12H14z"/></g>
               <path class="leader" d="M340 250H480"/><circle class="tip" cx="340" cy="250" r="3"/>
@@ -187,19 +270,19 @@
           </svg>
           <ol class="layers">
             <li><svg class="icon" aria-hidden="true"><use href="#i-fingerprint"/></svg><div><h3>Identity</h3><p>Which agent is calling, and which user it is acting for.</p></div></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg><div><h3>Policy</h3><p>Your rules allow or deny each tool. Anything you don’t mention is denied.</p></div></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-key-round"/></svg><div><h3>Scoped access <span>Planned</span></h3><p>Short-lived credentials, and only the data fields a task needs.</p></div></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-user-check"/></svg><div><h3>Human approval <span>Planned</span></h3><p>Risky actions, such as a large refund, wait for a person to say yes.</p></div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg><div><h3>Policy</h3><p>Your rules allow, ask or deny. Any tool you don’t mention is denied.</p></div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-key-round"/></svg><div><h3>Field limits</h3><p>The agent sees only the data fields you permit.</p></div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-user-check"/></svg><div><h3>Human approval</h3><p>Risky actions, such as a large refund, wait for a person to say yes.</p></div></li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-scroll-text"/></svg><div><h3>Audit log</h3><p>Each call is recorded with its agent, tool, arguments and decision.</p></div></li>
           </ol>
         </div>
       </div>
     </section>
 
-    <section id="contribute">
+    <section id="contribute" aria-labelledby="contribute-title">
       <div class="wrap">
         <div class="head">
-          <h2>Build it with us</h2>
+          <h2 id="contribute-title">Build it with us</h2>
           <p>Hexomor is at the very beginning. Join now and you help decide what we build next.</p>
         </div>
 
